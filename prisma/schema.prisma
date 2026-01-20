@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  // Identificador: UUID o string único generado por el sistema 
+  id              String   @id @default(uuid())
+  
+  // Campos clave definidos en la documentación 
+  customerId      String
+  
+  // Usamos Json para "productsList" (Array) ya que MySQL no tiene tipo array nativo simple
+  productsList    Json     
+  
+  totalAmount     Float
+  
+  // Status: Default "pending", valores permitidos pending/shipped 
+  status          String   @default("pending")
+  
+  shippingAddress String
+  
+  // Fecha: Formato ISO 8601, fecha de creación 
+  date            DateTime @default(now())
+}
